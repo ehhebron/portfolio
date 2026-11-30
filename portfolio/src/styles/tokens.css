@@ -15,6 +15,26 @@
   --lilac-100: #ecebf0;
   --green-500: #00c214;
 
+  /* Color: overgrown keyboard. Light keys on a light page, dark keys on a dark page. */
+  --kb-chassis: #e3e1d9;
+  --kb-cap-top: #fbfaf6;
+  --kb-cap-bottom: #ebe9e2;
+  --kb-cap-side: #c2bfb4;
+  --kb-legend: #2b2c29;
+  --kb-legend-muted: #85867f;
+  --kb-shadow: rgb(70 62 40 / 0.2);
+  --kb-focus: #2f4a22;
+  /* Accent keycaps for the keys that link to sections: muted sage, in the moss's family */
+  --kb-link-top: #627856;
+  --kb-link-bottom: #4c5f42;
+  --kb-link-side: #263020;
+  --kb-link-legend: #f1f5e8;
+  --kb-link-hint: #c6ef94;
+  --moss-1: #a8d46a;
+  --moss-2: #77ad45;
+  --moss-3: #4f8231;
+  --moss-capsule: #c9a35c;
+
   /* Color: semantic (light) */
   --color-bg: var(--paper);
   --color-surface: var(--ink-75);
@@ -87,6 +107,15 @@
     --color-text-muted: #8f8f8f;
     --color-inverse-bg: #f5f5f3;
     --color-inverse-text: var(--ink-950);
+
+    --kb-chassis: #121412;
+    --kb-cap-top: #3b3e3c;
+    --kb-cap-bottom: #2b2d2c;
+    --kb-cap-side: #161817;
+    --kb-legend: #ecece6;
+    --kb-legend-muted: #a3a6a1;
+    --kb-shadow: rgb(0 0 0 / 0.45);
+    --kb-focus: #b6f27a;
   }
 }
 

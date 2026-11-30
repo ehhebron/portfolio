@@ -1,4 +1,5 @@
 import { site } from '../data/site'
+import { GardenKeyboard } from './GardenKeyboard'
 
 export function Hero() {
   return (
@@ -20,6 +21,13 @@ export function Hero() {
           Scroll down <span aria-hidden="true">↓</span>
         </a>
       </div>
+      <figure className="hero__visual">
+        <GardenKeyboard />
+        <figcaption className="hero__caption">
+          <span>Grown by hand — try typing.</span>
+          <span>Lit keys open sections.</span>
+        </figcaption>
+      </figure>
     </section>
   )
 }

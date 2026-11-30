@@ -850,3 +850,214 @@ button {
   letter-spacing: var(--tracking-label);
   color: var(--color-text-muted);
 }
+
+/* ---------- Hero: overgrown keyboard ---------- */
+.hero__visual {
+  margin-top: var(--space-16);
+}
+
+.hero__caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+/* Feathered edges: the case fades into the page instead of ending at a hard border.
+   Two gradients (horizontal and vertical) are intersected so all four sides fade. */
+.garden {
+  --feather-x: 5%;
+  --feather-y: 10%;
+  --feather-h: linear-gradient(to right, transparent, #000 var(--feather-x), #000 calc(100% - var(--feather-x)), transparent);
+  --feather-v: linear-gradient(to bottom, transparent, #000 var(--feather-y), #000 calc(100% - var(--feather-y)), transparent);
+
+  overflow: hidden;
+  background: var(--kb-chassis);
+  -webkit-mask-image: var(--feather-h), var(--feather-v);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--feather-h), var(--feather-v);
+  mask-composite: intersect;
+}
+
+/* The whole keyboard, scaled with its own width (cqi units). */
+.garden__stage {
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: var(--view-ratio);
+  background:
+    radial-gradient(120% 80% at 50% 110%, color-mix(in srgb, var(--moss-3) 22%, transparent), transparent 60%),
+    var(--kb-chassis);
+}
+
+.keycap {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 0.9cqi 1.1cqi;
+  border-radius: 0.9cqi;
+  background: linear-gradient(var(--kb-cap-top), var(--kb-cap-bottom));
+  box-shadow:
+    inset 0 0.12cqi 0 rgb(255 255 255 / 0.08),
+    0 0.45cqi 0 var(--kb-cap-side),
+    0 0.6cqi 0.8cqi var(--kb-shadow);
+  color: var(--kb-legend);
+  font-family: var(--font-sans);
+  font-size: 2.1cqi;
+  line-height: 1.05;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    translate var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.keycap > span[aria-hidden='true'] {
+  display: contents;
+}
+
+.keycap__shift {
+  font-size: 0.8em;
+  color: var(--kb-legend-muted);
+}
+
+.keycap--mod {
+  font-size: 1.2cqi;
+  justify-content: flex-end;
+  color: var(--kb-legend-muted);
+}
+
+.keycap__hint {
+  margin-top: auto;
+  font-family: var(--font-mono);
+  font-size: 0.42em;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  text-transform: uppercase;
+  color: var(--kb-link-hint);
+}
+
+/* Link keys: sage accent keycaps, so the five that go somewhere stand out
+   from the dark board and the green moss. */
+.keycap--link {
+  background: linear-gradient(var(--kb-link-top), var(--kb-link-bottom));
+  box-shadow:
+    inset 0 0.12cqi 0 rgb(255 255 255 / 0.16),
+    0 0.45cqi 0 var(--kb-link-side),
+    0 0.6cqi 1.2cqi var(--kb-shadow);
+  color: var(--kb-link-legend);
+  font-weight: 500;
+}
+
+.keycap--link .keycap__hint {
+  color: var(--kb-link-hint);
+  font-weight: 600;
+}
+
+.keycap--link .keycap__label::after {
+  content: '';
+  display: inline-block;
+  width: 0.26em;
+  height: 0.26em;
+  margin-left: 0.25em;
+  vertical-align: 0.5em;
+  border-radius: var(--radius-full);
+  background: var(--kb-link-hint);
+}
+
+.keycap--link:hover {
+  translate: 0 -0.2cqi;
+  box-shadow:
+    inset 0 0.12cqi 0 rgb(255 255 255 / 0.16),
+    0 0.65cqi 0 var(--kb-link-side),
+    0 0.9cqi 1.6cqi var(--kb-shadow);
+}
+
+.keycap--link:focus-visible {
+  outline: 2px solid var(--kb-focus);
+  outline-offset: 2px;
+  border-radius: 0.9cqi;
+}
+
+.keycap[data-pressed] {
+  translate: 0 0.35cqi;
+  box-shadow:
+    inset 0 0.12cqi 0 rgb(255 255 255 / 0.05),
+    0 0.1cqi 0 var(--kb-cap-side),
+    0 0.2cqi 0.3cqi var(--kb-shadow);
+}
+
+.keycap--link[data-pressed] {
+  box-shadow:
+    inset 0 0.12cqi 0 rgb(255 255 255 / 0.1),
+    0 0.1cqi 0 var(--kb-link-side),
+    0 0.2cqi 0.3cqi var(--kb-shadow);
+}
+
+/* Plants sit above the keys but never block clicks. */
+.garden__plants {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.sprout,
+.sprout__sway {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.sprout {
+  animation: sprout-grow 1100ms var(--ease-out) both;
+}
+
+.moss {
+  stroke: none;
+}
+
+.moss--1 {
+  fill: var(--moss-1);
+}
+
+.moss--2 {
+  fill: var(--moss-2);
+}
+
+.moss--3 {
+  fill: var(--moss-3);
+}
+
+.moss--4 {
+  fill: var(--moss-capsule);
+}
+
+.moss__stalk {
+  fill: none;
+  stroke: var(--moss-capsule);
+  stroke-width: 0.8;
+  stroke-linecap: round;
+}
+
+@keyframes sprout-grow {
+  from {
+    opacity: 0;
+    transform: scale(0.3, 0);
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sprout {
+    animation: none;
+  }
+}
